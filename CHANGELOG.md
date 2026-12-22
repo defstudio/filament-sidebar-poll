@@ -4,9 +4,13 @@ All notable changes to `filament-sidebar-poll` will be documented in this file.
 
 ## Unreleased
 
+## [1.0.2](https://github.com/defstudio/filament-sidebar-poll/releases/tag/1.0.2) - 2026-12-22
+
+- Add versioned documentation with installation, configuration, a navigation badge quickstart, and troubleshooting.
 - Fix minute-based polling intervals on early Livewire 4 releases.
 - Restore compatibility with the plugin class name used in 1.0.0.
 - Test against Laravel 12 and 13, and remove an unused development dependency that blocked PHP 8.2.
+- Refresh the Composer lockfile and enforce LF line endings for PHP files on Windows checkouts.
 - Prepare the Filament plugin directory listing and fix the release changelog workflow.
 
 ## [1.0.1](https://github.com/defstudio/filament-sidebar-poll/releases/tag/1.0.1) - 2026-11-02
