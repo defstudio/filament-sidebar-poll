@@ -15,7 +15,7 @@ Automatically refresh sidebar badges and other dynamic navigation content in Fil
 | Dark mode ready | Yes |
 | Multilingual support | No bundled translations. Navigation labels and badges come from the host application. |
 | Support | https://github.com/defstudio/filament-sidebar-poll/issues |
-| Cover | [sidebar-poll-cover.jpg](sidebar-poll-cover.jpg) · 2560 × 1440 |
+| Cover | [sidebar-poll-cover.jpg](../docs/img/sidebar-poll-cover.jpg) · 2560 × 1440 |
 
 Sidebar Poll refreshes Filament's existing Livewire sidebar every 10 seconds by default. Configure a global interval or choose a different interval for each panel. Existing navigation callbacks run again on each refresh, so counts such as unread messages or pending orders stay current. Installation requires a Composer package and one line in the panel provider.
 

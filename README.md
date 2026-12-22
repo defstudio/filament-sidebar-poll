@@ -5,6 +5,8 @@
 
 Automatically refresh your Filament sidebar so navigation badges and other dynamic navigation content stay up to date. Uses Filament's existing Livewire sidebar, with a default polling interval of 10 seconds.
 
+[Read the full documentation](https://docs.defstudio.it/filament-sidebar-poll).
+
 ## Requirements
 
 - PHP 8.2 or later
@@ -84,7 +86,7 @@ Each open sidebar makes approximately one request per interval. Prefer longer in
 
 Use closures for dynamic navigation values so they are recalculated when the sidebar renders. Values cached by your application retain that cache's lifetime.
 
-Polling applies to the sidebar. Panels using top navigation do not have a sidebar to refresh.
+Polling applies to the sidebar component. In panels using top navigation on desktop, the top navigation bar is outside that component.
 
 ## Development
 
