@@ -1,6 +1,6 @@
 {
     "name": "defstudio/filament-sidebar-poll",
-    "description": "A polling setting to regularly update your Filament sidebar",
+    "description": "Automatically refresh sidebar badges and other dynamic navigation content in Filament panels.",
     "keywords": [
         "defstudio",
         "laravel",
@@ -35,7 +35,6 @@
         "pestphp/pest": "^3.7|^4.0",
         "pestphp/pest-plugin-arch": "^3.0|^4.0",
         "pestphp/pest-plugin-laravel": "^3.0|^4.0",
-        "pestphp/pest-plugin-livewire": "^3.0|^4.0",
         "rector/rector": "^2.0"
     },
     "autoload": {

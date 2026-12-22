@@ -1,7 +1,7 @@
 # Filament Sidebar Poll
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/defstudio/filament-sidebar-poll.svg?style=flat-square)](https://packagist.org/packages/defstudio/filament-sidebar-poll)
-[![Tests](https://img.shields.io/github/actions/workflow/status/defstudio/filament-sidebar-poll/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/defstudio/filament-sidebar-poll/actions/workflows/tests.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/defstudio/filament-sidebar-poll/tests.yml?branch=5.x&label=tests&style=flat-square)](https://github.com/defstudio/filament-sidebar-poll/actions/workflows/tests.yml?query=branch%3A5.x)
 
 Automatically refresh your Filament sidebar so navigation badges and other dynamic navigation content stay up to date. Uses Filament's existing Livewire sidebar, with a default polling interval of 10 seconds.
 
@@ -9,7 +9,7 @@ Automatically refresh your Filament sidebar so navigation badges and other dynam
 
 - PHP 8.2 or later
 - Filament 5
-- Laravel 11, 12, or 13 (Laravel 13 requires PHP 8.3 or later)
+- Laravel 12.x or 13.x (Laravel 13 requires PHP 8.3 or later)
 
 ## Installation
 
@@ -32,6 +32,19 @@ public function panel(Panel $panel): Panel
 ```
 
 No migrations, assets, custom theme, or build steps are required.
+
+## Example
+
+Define a navigation badge in a resource using Filament's existing API. The sidebar evaluates it again on each refresh.
+
+```php
+public static function getNavigationBadge(): ?string
+{
+    return (string) static::getEloquentQuery()
+        ->where('status', 'pending')
+        ->count();
+}
+```
 
 ## Configuration
 
@@ -86,21 +99,21 @@ The integration tests render Filament's real sidebar and call its Livewire refre
 
 ## Changelog
 
-See [CHANGELOG](CHANGELOG.md).
+See [CHANGELOG](https://github.com/defstudio/filament-sidebar-poll/blob/5.x/CHANGELOG.md).
 
 ## Contributing
 
-See [CONTRIBUTING](.github/CONTRIBUTING.md).
+See [CONTRIBUTING](https://github.com/defstudio/filament-sidebar-poll/blob/5.x/.github/CONTRIBUTING.md).
 
 ## Security
 
-See [our security policy](.github/SECURITY.md).
+See [our security policy](https://github.com/defstudio/filament-sidebar-poll/blob/5.x/.github/SECURITY.md).
 
 ## Credits
 
 - [Fabio Ivona](https://github.com/fabio-ivona)
-- [All Contributors](../../contributors)
+- [All Contributors](https://github.com/defstudio/filament-sidebar-poll/graphs/contributors)
 
 ## License
 
-MIT. See [LICENSE](LICENSE.md).
+MIT. See [LICENSE](https://github.com/defstudio/filament-sidebar-poll/blob/5.x/LICENSE.md).

@@ -1,5 +1,6 @@
 <?php
 
+use DefStudio\FilamentSidebarPoll\FilamentSidebarPollPlugin;
 use DefStudio\FilamentSidebarPoll\FilamentSidebarPollServiceProvider;
 use DefStudio\FilamentSidebarPoll\SidebarPoll;
 use Filament\Facades\Filament;
@@ -51,8 +52,15 @@ it('uses the configured default interval', function () {
 it('allows a panel to override the default interval', function () {
     config()->set('sidebar-poll.interval', '30s');
     sidebarPanel('admin', SidebarPoll::make()->pollingInterval('1m'));
-    Livewire::test(Sidebar::class)->assertSeeHtml('wire:poll.1m="refresh"');
+    Livewire::test(Sidebar::class)->assertSeeHtml('wire:poll.60s="refresh"');
     expect(SidebarPoll::get()->getPollingInterval())->toBe('1m');
+});
+
+it('registers the plugin under its original class name', function () {
+    sidebarPanel('admin', FilamentSidebarPollPlugin::make());
+
+    Livewire::test(Sidebar::class)->assertSeeHtml('wire:poll.10s="refresh"');
+    expect(FilamentSidebarPollPlugin::get())->toBeInstanceOf(FilamentSidebarPollPlugin::class);
 });
 
 it('does not add polling to panels without the plugin', function () {

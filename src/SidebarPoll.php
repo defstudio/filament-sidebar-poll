@@ -46,9 +46,16 @@ class SidebarPoll implements Plugin
 
     public function register(Panel $panel): void
     {
-        $panel->renderHook(PanelsRenderHook::SIDEBAR_NAV_END, fn () => view('filament-sidebar-poll::sidebar-polling', [
-            'interval' => $this->getPollingInterval(),
-        ]));
+        $panel->renderHook(PanelsRenderHook::SIDEBAR_NAV_END, function () {
+            $interval = $this->getPollingInterval();
+
+            // Early Livewire 4 releases recognize seconds and milliseconds only.
+            if (str_ends_with($interval, 'm')) {
+                $interval = ((int) substr($interval, 0, -1) * 60) . 's';
+            }
+
+            return view('filament-sidebar-poll::sidebar-polling', ['interval' => $interval]);
+        });
     }
 
     public function boot(Panel $panel): void
